@@ -15,3 +15,10 @@ jgit
 .config/pydata
 .config/silverbullet
 .config/kak/plugins
+.config/nvim
+.config/marimo
+.config/gtk-2.0
+.config/gh
+.config/MusicBrainz
+.config/helix
+
