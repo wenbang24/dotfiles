@@ -1,6 +1,3 @@
-# rift config
-# Copy this file to ~/.config/rift/config.toml or $HOME~/.config/rift/config.toml
-
 [settings]
 animate = false
 # Space activation behavior
@@ -22,28 +19,11 @@ mouse_hides_on_focus = false
 # Examples:
 #   "com.apple.dock", "com.apple.systemuiserver", "com.apple.SecurityAgent",
 #   "com.raycast.macos", "com.apple.Spotlight"
-auto_focus_blacklist = ["com.runningwithcrayons.Alfred", "com.apple.SystemSettings"]
-
-# Run commands on start
-#
-# Tip: You can subscribe to rift events and trigger your own scripts. The command will
-# receive environment variables with context:
-#   RIFT_EVENT_TYPE            # "workspace_changed" | "windows_changed" | "window_title_changed"
-#   RIFT_WORKSPACE_ID          # workspace id
-#   RIFT_WORKSPACE_NAME        # workspace name
-#   RIFT_WORKSPACE_INDEX       # workspace index (window_title_changed only)
-#   RIFT_WINDOW_COUNT          # number of windows (windows_changed only)
-#   RIFT_WINDOWS               # comma-separated window ids (windows_changed only)
-#   RIFT_WINDOW_ID             # window id (window_title_changed only)
-#   RIFT_PREVIOUS_WINDOW_TITLE # previous title (window_title_changed only)
-#   RIFT_WINDOW_TITLE          # new title (window_title_changed only)
-#   RIFT_EVENT_JSON            # full JSON payload of the event
-#
-# Example (sketchybar integration):
-# run_on_start = [
-#   "rift-cli subscribe cli --event workspace_changed --command sh --args -c --args 'sketchybar --trigger rift_workspace_changed RIFT_WORKSPACE_NAME=\"$RIFT_WORKSPACE_NAME\" RIFT_WORKSPACE_ID=\"$RIFT_WORKSPACE_ID\"'",
-#   "rift-cli subscribe cli --event windows_changed --command sh --args -c --args 'sketchybar --trigger rift_windows_changed RIFT_WORKSPACE_NAME=\"$RIFT_WORKSPACE_NAME\" RIFT_WINDOW_COUNT=\"$RIFT_WINDOW_COUNT\"'"
-# ]
+auto_focus_blacklist = [
+    "com.apple.dock",
+    "com.runningwithcrayons.Alfred",
+    "com.apple.SystemSettings",
+]
 
 run_on_start = []
 
@@ -57,13 +37,13 @@ mode = "traditional"
 
 [settings.layout.gaps]
 [settings.layout.gaps.outer]
-top = 12
-left = 12
-bottom = 12
-right = 12
+top = 14
+left = 14
+bottom = 14
+right = 14
 [settings.layout.gaps.inner]
-horizontal = 12
-vertical = 12
+horizontal = 14
+vertical = 14
 
 [settings.ui.menu_bar]
 enabled = true
@@ -85,29 +65,18 @@ drag_swap_fraction = 0.3
 #   that's already active, it will switch to the last workspace instead
 # - reapply_app_rules_on_title_change: if true, app rules are re-evaluated when a window's title changes
 enabled = true
-default_workspace_count = 9
+default_workspace_count = 10
 auto_assign_windows = true
 preserve_focus_per_workspace = true
 workspace_auto_back_and_forth = false
 reapply_app_rules_on_title_change = false
 
-app_rules = [
-  { app_id = "com.chabomakers.Antinote", manage = false },
-  { app_id = "com.apple.systempreferences", floating = true },
-]
+app_rules = [{ app_id = "com.apple.systempreferences", floating = true }]
 
 [modifier_combinations]
-comb1 = "Alt + Shift + Ctrl + Meta"
+comb1 = "Alt + Shift"
 
 [keys]
-# Key binding syntax
-# - Use quotes around the key: "Alt + Shift + H"
-# - Supported modifiers: Alt, Ctrl, Shift, Meta (Meta = Command ⌘ on macOS)
-# - Arrow keys can be written as ArrowUp/ArrowDown/ArrowLeft/ArrowRight, or just Up/Down/Left/Right
-# - Spacing is flexible: "Alt+Down" and "Alt + Down" are equivalent
-# - Key values map to commands (see list below)
-
-# Commands
 # - toggle_space_activated
 # - next_workspace / prev_workspace
 # - next_workspace = true|false (optional skip-empty override)
@@ -134,14 +103,6 @@ comb1 = "Alt + Shift + Ctrl + Meta"
 # - focus_window = { window_id = 123, window_server_id = 456 }
 # - show_mission_control_all / show_mission_control_current / dismiss_mission_control (this is rift's own mission control, not macOS's)
 
-# the following commands *only* work when the master stack layout is active
-# - adjust_master_ratio = 0.05 / adjust_master_count = 1
-# - promote_to_master / swap_master_stack
-
-# the following commands *only* work when the scrolling layout is active
-# - scroll_strip = { delta = 0.5 }
-# - snap_strip / center_selection
-
 "comb1 + Z" = "toggle_space_activated"
 
 "Alt + H" = { move_focus = "left" }
@@ -163,28 +124,32 @@ comb1 = "Alt + Shift + Ctrl + Meta"
 "Alt + 7" = { switch_to_workspace = 6 }
 "Alt + 8" = { switch_to_workspace = 7 }
 "Alt + 9" = { switch_to_workspace = 8 }
+"Alt + 0" = { switch_to_workspace = 9 }
 
-"comb1 + 1" = { move_window_to_workspace = 0 }
-"comb1 + 2" = { move_window_to_workspace = 1 }
-"comb1 + 3" = { move_window_to_workspace = 2 }
-"comb1 + 4" = { move_window_to_workspace = 3 }
-"comb1 + 5" = { move_window_to_workspace = 4 }
-"comb1 + 6" = { move_window_to_workspace = 5 }
-"comb1 + 7" = { move_window_to_workspace = 6 }
-"comb1 + 8" = { move_window_to_workspace = 7 }
-"comb1 + 9" = { move_window_to_workspace = 8 }
+"comb1 + 1" = { move_window_to_workspace = { workspace = 0, follow = true } }
+"comb1 + 2" = { move_window_to_workspace = { workspace = 1, follow = true } }
+"comb1 + 3" = { move_window_to_workspace = { workspace = 2, follow = true } }
+"comb1 + 4" = { move_window_to_workspace = { workspace = 3, follow = true } }
+"comb1 + 5" = { move_window_to_workspace = { workspace = 4, follow = true } }
+"comb1 + 6" = { move_window_to_workspace = { workspace = 5, follow = true } }
+"comb1 + 7" = { move_window_to_workspace = { workspace = 6, follow = true } }
+"comb1 + 8" = { move_window_to_workspace = { workspace = 7, follow = true } }
+"comb1 + 9" = { move_window_to_workspace = { workspace = 8, follow = true } }
+"comb1 + 0" = { move_window_to_workspace = { workspace = 9, follow = true } }
 
-"Alt + Shift + H" = { join_window = "left" }
-"Alt + Shift + J" = { join_window = "down" }
-"Alt + Shift + K" = { join_window = "up" }
-"Alt + Shift + L" = { join_window = "right" }
+"Alt + Ctrl + H" = { join_window = "left" }
+"Alt + Ctrl + J" = { join_window = "down" }
+"Alt + Ctrl + K" = { join_window = "up" }
+"Alt + Ctrl + L" = { join_window = "right" }
+"Alt + Ctrl + Tab" = "unjoin_windows"
 "Alt + Slash" = "toggle_orientation"
-"Alt + Shift + E" = "unjoin_windows"
 
 "Alt + Shift + Space" = "toggle_window_floating"
 
-"Alt + Equal" = "resize_window_grow"
-"Alt + Minus" = "resize_window_shrink"
+"Alt + Equal" = { resize_window_grow = "smart" }
+"Alt + Minus" = { resize_window_shrink = "smart" }
+
+"Alt + Tab" = { move_workspace_to_display = { selector = "right", wrap_around = true } }
 
 # Move mouse cursor to display by index (0-based) or UUID
 # Examples:

@@ -10,8 +10,8 @@ if [ "$TERM_PROGRAM" != "Apple_Terminal" ]; then
 fi
 eval "$(zoxide init zsh)"
 
-export PATH="$PATH:/Users/ben_wang/.local/bin"
-export EDITOR=hx
+export PATH="$PATH:/Users/ben_wang/.local/bin:$HOME/.cargo/bin"
+export EDITOR=kak
 
 alias ..="cd .."
 alias ....="cd ../.."
@@ -56,3 +56,7 @@ function yy() {
 eval "$(atuin init zsh)"
 
 . "$HOME/.local/bin/env"
+
+# Added by Devin
+export PATH="/Users/ben_wang/.codeium/windsurf/bin:$PATH"
+

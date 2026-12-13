@@ -1,0 +1,59 @@
+colorscheme catppuccin_mocha
+
+add-highlighter global/ number-lines -relative -hlcursor
+add-highlighter global/ show-matching
+
+add-highlighter global/ wrap -word -indent
+
+map global normal j "gd"
+map global normal k "gu"
+map global normal <down> "gd"
+map global normal <up> "gu"
+map global normal <esc> ";,"
+map global normal o "o<esc>"
+map global normal O "O<esc>"
+map global normal a "li"
+# only works on mac!
+map -docstring "copy to system clipboard" global user y "<a-|>pbcopy<ret>"
+map -docstring "paste from system clipboard" global user p "<a-!>pbpaste<ret>"
+map -docstring "paste before from system clipboard" global user P "!pbpaste<ret>"
+
+source "%val{config}/plugins/plug.kak/rc/plug.kak"
+plug "andreyorst/plug.kak" noload
+
+plug "evanrelf/byline.kak" config %{
+  require-module "byline"
+}
+
+plug "kak-lsp/kak-lsp" do %{
+  cargo install --locked --force --path .
+}
+set-option global lsp_cmd %sh{
+    printf '%s' "$HOME/.cargo/bin/kak-lsp"
+}
+lsp-enable
+map global insert <tab> '<a-;>:try lsp-snippets-select-next-placeholders catch %{ execute-keys -with-hooks "<space><space><space><space>" }<ret>' -docstring 'Select next snippet placeholder'
+
+define-command -hidden configure-code-formatting %{
+    set-option buffer tabstop 4
+    set-option buffer indentwidth 4
+    set-option buffer lsp_insert_spaces true
+}
+
+hook global BufSetOption filetype=(?:typst|cpp|python|yaml|toml) %{
+    configure-code-formatting
+    hook buffer BufWritePre .* lsp-formatting-sync
+}
+
+hook global BufSetOption filetype=go %{
+    configure-code-formatting
+    hook buffer BufWritePre .* %{
+        try %{ lsp-code-action-sync '^Organize Imports$' }
+        lsp-formatting-sync
+    }
+}
+
+plug "enricozb/tabs.kak"
+map -docstring "buffer mode" global user b ": enter-user-mode tabs<ret>"
+set-option global tabs_modelinefmt '%val{cursor_line}:%val{cursor_char_column} {{mode_info}} '
+set-option global tabs_options --minified
